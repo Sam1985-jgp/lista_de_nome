@@ -1,55 +1,87 @@
-let nomes = []
-let continuar = true
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciador de Nomes</title>
+</head>
+<body>
+  <h1>Gerenciador de Nomes (abra o console)</h1>
+  <button onclick="iniciar()">Iniciar Programa</button>
 
-while (continuar) {
-    let opcao = prompt(
-        "Escolha uma opção:\n" +
-        "1 - Adicionar nome\n" +
-        "2 - Filtrar nomes por letra inicial\n" +
-        "3 - Buscar um nome específico\n" +
-        "4 - Transformar nomes em maiúsculas\n" +
-        "5 - Verificar se todos os nomes têm mais de 3 caracteres\n" +
-        "6 - Sair"
-    )};
+  <script>
+    function iniciar() {
+      let nomes = [];
+      let continuar = true;
 
-    switch (opcao) {
-        case '1':
-            let novoNome = prompt("Digite o nome que deseja adicionar:")
-            nomes.push(novoNome)
-            console.log("Lista atualizada:", nomes);
+      while (continuar) {
+        let opcao = prompt(
+          "Escolha uma opção:\n" +
+          "1 - Adicionar nome\n" +
+          "2 - Filtrar nomes por letra inicial\n" +
+          "3 - Buscar um nome específico\n" +
+          "4 - Transformar nomes em maiúsculas\n" +
+          "5 - Verificar se todos os nomes têm mais de 3 caracteres\n" +
+          "6 - Sair"
+        );
+
+        if (opcao === null) {
+          console.log("Programa encerrado pelo usuário.");
+          break;
+        }
+
+        switch (opcao) {
+          case "1":
+            let novoNome = prompt("Digite o nome que deseja adicionar:");
+            if (novoNome) {
+              nomes.push(novoNome);
+              console.log("Lista atualizada:", nomes);
+            }
             break;
 
-case "2":
-        let letra = prompt("Digite a letra inicial para filtrar:");
-        let filtrados = nomes.filter((nome) => nome.startsWith(letra));
-        console.log("Nomes filtrados:", filtrados);
-        break;
+          case "2":
+            let letra = prompt("Digite a letra inicial para filtrar:");
+            if (letra) {
+              let filtrados = nomes.filter((nome) =>
+                nome.toLowerCase().startsWith(letra.toLowerCase())
+              );
+              console.log("Nomes filtrados:", filtrados);
+            }
+            break;
 
-    case "3":
-        let buscar = prompt("Digite o nome que deseja encontrar:");
-        let encontrado = nomes.find((nome) => nome === buscar);
-        if (encontrado) {
-        console.log("Nome encontrado:", encontrado);
-        } else {
-        console.log("Nome não encontrado!");
+          case "3":
+            let buscar = prompt("Digite o nome que deseja encontrar:");
+            if (buscar) {
+              let encontrado = nomes.find(
+                (nome) => nome.toLowerCase() === buscar.toLowerCase()
+              );
+              if (encontrado) {
+                console.log("Nome encontrado:", encontrado);
+              } else {
+                console.log("Nome não encontrado!");
+              }
+            }
+            break;
+
+          case "4":
+            let maiusculos = nomes.map((nome) => nome.toUpperCase());
+            console.log("Nomes em maiúsculas:", maiusculos);
+            break;
+
+          case "5":
+            let todosValidos = nomes.every((nome) => nome.length > 3);
+            console.log("Todos os nomes têm mais de 3 caracteres?", todosValidos);
+            break;
+
+          case "6":
+            continuar = false;
+            console.log("Encerrando o programa...");
+            break;
+
+          default:
+            console.log("Opção inválida! Tente novamente.");
         }
-        break;
-
-    case "4":
-        let maiusculos = nomes.map((nome) => nome.toUpperCase());
-        console.log("Nomes em maiúsculas:", maiusculos);
-        break;
-
-    case "5":
-        let todosValidos = nomes.every((nome) => nome.length > 3);
-        console.log("Todos os nomes têm mais de 3 caracteres?", todosValidos);
-        break;
-
-    case "6":
-        continuar = false;
-        console.log("Encerrando o programa...");
-        break;
-
-    default:
-        console.log("Opção inválida! Tente novamente.");
+      }
     }
+  </script>
+</body>
+</html>
